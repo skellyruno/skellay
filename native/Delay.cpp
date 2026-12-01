@@ -806,24 +806,24 @@ struct Delay3Engine::Dsp
             if (ws[0] > x)
                 return x * distPost;
             const auto over = x - ws[0];
-            const auto d = ws[2] < over ? ws[2] : over;
-            return ((1.0f - d * ws[3]) * d + ws[0]) * distPost;
+            const auto kneeDistance = ws[2] < over ? ws[2] : over;
+            return ((1.0f - kneeDistance * ws[3]) * kneeDistance + ws[0]) * distPost;
         }
         const auto n = -x;
         if (ws[4] > n)
             return x * distPost;
         const auto over = n - ws[4];
-        const auto d = ws[6] < over ? ws[6] : over;
-        return -((1.0f - d * ws[7]) * d + ws[4]) * distPost;
+        const auto kneeDistance = ws[6] < over ? ws[6] : over;
+        return -((1.0f - kneeDistance * ws[7]) * kneeDistance + ws[4]) * distPost;
     }
 
     float allPass (AllPass& a, double delay, float s, float& out) noexcept
     {
         const auto g = a.g * 0.49900001f;
-        const auto d = a.line.read (a.line.idx, (float) delay);
-        a.line.push (s - d * g);
-        out = (1.0f - g * g) * d + g * s;
-        return d;
+        const auto delayedSample = a.line.read (a.line.idx, (float) delay);
+        a.line.push (s - delayedSample * g);
+        out = (1.0f - g * g) * delayedSample + g * s;
+        return delayedSample;
     }
 
     float colourRun (OnePole& f, float x) noexcept
