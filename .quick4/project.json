@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "skellyruno/skellay",
+  "quick4_commit": "e805e0724ac71ddf58d048eaf4817a8f5660dc99",
+  "inspected_commit": "72522005da84c9e6b53d8f3b7e218e4f2b903652",
+  "inspected_cmake_blob": "ddb044752a37e23fdb277dfd89af50abe5d14395",
+  "mode": "custom-renderer",
+  "profile": null,
+  "target": "SkellayEditorCheck",
+  "option": "SKELLAY_BUILD_VST3",
+  "juce_tag": "8.0.12",
+  "verification": "preflight-only; native renderer and exact-revision checks required"
+}
